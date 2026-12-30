@@ -154,7 +154,7 @@ async function go(){const u=$('#uidIn').value.trim();if(!/^\d{9}$/.test(u)){st(t
  catch(e){st(t('uneto'),1);return}
  if(!CH){try{const r=await fetch('data/characters.json?v='+Date.now());CH=(await r.json()).characters||{}}catch(e){CH={}}
  if(!Object.keys(CH).length)try{CH=await(await fetch('https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/characters.json')).json()}catch(e){CH={}}}
- V=(d.avatarInfoList||[]).map(a=>Object.assign({},a,{avatarId:a.avatarId||a.avatarID}));ai=0;const p=d.playerInfo||{};
+ AV=(d.avatarInfoList||[]).map(a=>Object.assign({},a,{avatarId:a.avatarId||a.avatarID}));ai=0;const p=d.playerInfo||{};
  st(AV.length?(p.nickname||u)+'  AR'+(p.level||''):t('uidno'),!AV.length);renderAv();renderEq()}
 function renderAv(){$('#avs').innerHTML=AV.map((a,i)=>{const c=CH&&CH[a.avatarId],lv=a.propMap&&a.propMap['4001']?a.propMap['4001'].val:'';
  return`<button class="av${i===ai?' on':''}" data-a="${i}">${c&&c.SideIconName?`<img src="https://enka.network/ui/${c.SideIconName}.png" alt="">`:'未登録'}<span>Lv.${lv}</span></button>`}).join('')}
