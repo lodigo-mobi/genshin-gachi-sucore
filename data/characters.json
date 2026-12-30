@@ -1,0 +1,1152 @@
+{
+  "version": "f9a24af3c848",
+  "updatedAt": "2026-12-30T20:34:40+00:00",
+  "sources": {
+    "enka": {
+      "ok": true,
+      "count": 114
+    },
+    "agd": {
+      "ok": true,
+      "count": 119
+    },
+    "manual": {
+      "count": 1
+    }
+  },
+  "added": [
+    "10000002",
+    "10000003",
+    "10000005",
+    "10000006",
+    "10000007",
+    "10000014",
+    "10000015",
+    "10000016",
+    "10000020",
+    "10000021",
+    "10000022",
+    "10000023",
+    "10000024",
+    "10000025",
+    "10000026",
+    "10000027",
+    "10000029",
+    "10000030",
+    "10000031",
+    "10000032",
+    "10000033",
+    "10000034",
+    "10000035",
+    "10000036",
+    "10000037",
+    "10000038",
+    "10000039",
+    "10000041",
+    "10000042",
+    "10000043",
+    "10000044",
+    "10000045",
+    "10000046",
+    "10000047",
+    "10000048",
+    "10000049",
+    "10000050",
+    "10000051",
+    "10000052",
+    "10000053",
+    "10000054",
+    "10000055",
+    "10000056",
+    "10000057",
+    "10000058",
+    "10000059",
+    "10000060",
+    "10000061",
+    "10000062",
+    "10000063",
+    "10000064",
+    "10000065",
+    "10000066",
+    "10000067",
+    "10000068",
+    "10000069",
+    "10000070",
+    "10000071",
+    "10000072",
+    "10000073",
+    "10000074",
+    "10000075",
+    "10000076",
+    "10000077",
+    "10000078",
+    "10000079",
+    "10000080",
+    "10000081",
+    "10000082",
+    "10000083",
+    "10000084",
+    "10000085",
+    "10000086",
+    "10000087",
+    "10000088",
+    "10000089",
+    "10000090",
+    "10000091",
+    "10000092",
+    "10000093",
+    "10000094",
+    "10000095",
+    "10000096",
+    "10000097",
+    "10000098",
+    "10000099",
+    "10000100",
+    "10000101",
+    "10000102",
+    "10000103",
+    "10000104",
+    "10000105",
+    "10000106",
+    "10000107",
+    "10000108",
+    "10000109",
+    "10000110",
+    "10000111",
+    "10000112",
+    "10000113",
+    "10000114",
+    "10000115",
+    "10000116",
+    "10000117",
+    "10000118",
+    "10000119",
+    "10000120",
+    "10000121",
+    "10000122",
+    "10000123",
+    "10000124",
+    "10000125",
+    "10000126",
+    "10000127",
+    "10000128",
+    "10000129",
+    "10000130",
+    "10000131",
+    "10000132",
+    "10000133",
+    "10000901",
+    "10000902",
+    "10000903",
+    "10000904",
+    "11000046"
+  ],
+  "characters": {
+    "10000002": {
+      "SideIconName": "UI_AvatarIcon_Side_Ayaka",
+      "name": "神里綾華",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000003": {
+      "SideIconName": "UI_AvatarIcon_Side_Qin",
+      "name": "ジン",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000005": {
+      "SideIconName": "UI_AvatarIcon_Side_PlayerBoy",
+      "name": "旅人",
+      "source": "enka",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND",
+      "Element": "Wind"
+    },
+    "10000006": {
+      "SideIconName": "UI_AvatarIcon_Side_Lisa",
+      "name": "リサ",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000007": {
+      "SideIconName": "UI_AvatarIcon_Side_PlayerGirl",
+      "name": "旅人",
+      "source": "enka",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND",
+      "Element": "Wind"
+    },
+    "10000014": {
+      "SideIconName": "UI_AvatarIcon_Side_Barbara",
+      "name": "バーバラ",
+      "source": "enka",
+      "Element": "Water",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000015": {
+      "SideIconName": "UI_AvatarIcon_Side_Kaeya",
+      "name": "ガイア",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000016": {
+      "SideIconName": "UI_AvatarIcon_Side_Diluc",
+      "name": "ディルック",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000020": {
+      "SideIconName": "UI_AvatarIcon_Side_Razor",
+      "name": "レザー",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000021": {
+      "SideIconName": "UI_AvatarIcon_Side_Ambor",
+      "name": "アンバー",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000022": {
+      "SideIconName": "UI_AvatarIcon_Side_Venti",
+      "name": "ウェンティ",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000023": {
+      "SideIconName": "UI_AvatarIcon_Side_Xiangling",
+      "name": "香菱",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000024": {
+      "SideIconName": "UI_AvatarIcon_Side_Beidou",
+      "name": "北斗",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000025": {
+      "SideIconName": "UI_AvatarIcon_Side_Xingqiu",
+      "name": "行秋",
+      "source": "enka",
+      "Element": "Water",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000026": {
+      "SideIconName": "UI_AvatarIcon_Side_Xiao",
+      "name": "魈",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000027": {
+      "SideIconName": "UI_AvatarIcon_Side_Ningguang",
+      "name": "凝光",
+      "source": "enka",
+      "Element": "Rock",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000029": {
+      "SideIconName": "UI_AvatarIcon_Side_Klee",
+      "name": "クレー",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000030": {
+      "SideIconName": "UI_AvatarIcon_Side_Zhongli",
+      "name": "鍾離",
+      "source": "enka",
+      "Element": "Rock",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000031": {
+      "SideIconName": "UI_AvatarIcon_Side_Fischl",
+      "name": "フィッシュル",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000032": {
+      "SideIconName": "UI_AvatarIcon_Side_Bennett",
+      "name": "ベネット",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000033": {
+      "SideIconName": "UI_AvatarIcon_Side_Tartaglia",
+      "name": "タルタリヤ",
+      "source": "enka",
+      "Element": "Water",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000034": {
+      "SideIconName": "UI_AvatarIcon_Side_Noel",
+      "name": "ノエル",
+      "source": "enka",
+      "Element": "Rock",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000035": {
+      "SideIconName": "UI_AvatarIcon_Side_Qiqi",
+      "name": "七七",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000036": {
+      "SideIconName": "UI_AvatarIcon_Side_Chongyun",
+      "name": "重雲",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000037": {
+      "SideIconName": "UI_AvatarIcon_Side_Ganyu",
+      "name": "甘雨",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000038": {
+      "SideIconName": "UI_AvatarIcon_Side_Albedo",
+      "name": "アルベド",
+      "source": "enka",
+      "Element": "Rock",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000039": {
+      "SideIconName": "UI_AvatarIcon_Side_Diona",
+      "name": "ディオナ",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000041": {
+      "SideIconName": "UI_AvatarIcon_Side_Mona",
+      "name": "モナ",
+      "source": "enka",
+      "Element": "Water",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000042": {
+      "SideIconName": "UI_AvatarIcon_Side_Keqing",
+      "name": "刻晴",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000043": {
+      "SideIconName": "UI_AvatarIcon_Side_Sucrose",
+      "name": "スクロース",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000044": {
+      "SideIconName": "UI_AvatarIcon_Side_Xinyan",
+      "name": "辛炎",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000045": {
+      "SideIconName": "UI_AvatarIcon_Side_Rosaria",
+      "name": "ロサリア",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000046": {
+      "SideIconName": "UI_AvatarIcon_Side_Hutao",
+      "name": "胡桃",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000047": {
+      "SideIconName": "UI_AvatarIcon_Side_Kazuha",
+      "name": "楓原万葉",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000048": {
+      "SideIconName": "UI_AvatarIcon_Side_Feiyan",
+      "name": "煙緋",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000049": {
+      "SideIconName": "UI_AvatarIcon_Side_Yoimiya",
+      "name": "宵宮",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000050": {
+      "SideIconName": "UI_AvatarIcon_Side_Tohma",
+      "name": "トーマ",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000051": {
+      "SideIconName": "UI_AvatarIcon_Side_Eula",
+      "name": "エウルア",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000052": {
+      "SideIconName": "UI_AvatarIcon_Side_Shougun",
+      "name": "雷電将軍",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000053": {
+      "SideIconName": "UI_AvatarIcon_Side_Sayu",
+      "name": "早柚",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000054": {
+      "SideIconName": "UI_AvatarIcon_Side_Kokomi",
+      "name": "珊瑚宮心海",
+      "source": "enka",
+      "Element": "Water",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000055": {
+      "SideIconName": "UI_AvatarIcon_Side_Gorou",
+      "name": "ゴロー",
+      "source": "enka",
+      "Element": "Rock",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000056": {
+      "SideIconName": "UI_AvatarIcon_Side_Sara",
+      "name": "九条裟羅",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000057": {
+      "SideIconName": "UI_AvatarIcon_Side_Itto",
+      "name": "荒瀧一斗",
+      "source": "enka",
+      "Element": "Rock",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000058": {
+      "SideIconName": "UI_AvatarIcon_Side_Yae",
+      "name": "八重神子",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000059": {
+      "SideIconName": "UI_AvatarIcon_Side_Heizo",
+      "name": "鹿野院平蔵",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000060": {
+      "SideIconName": "UI_AvatarIcon_Side_Yelan",
+      "name": "夜蘭",
+      "source": "enka",
+      "Element": "Water",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000061": {
+      "SideIconName": "UI_AvatarIcon_Side_Momoka",
+      "name": "綺良々",
+      "source": "enka",
+      "Element": "Grass",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000062": {
+      "SideIconName": "UI_AvatarIcon_Side_Aloy",
+      "name": "アーロイ",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_ORANGE_SP",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000063": {
+      "SideIconName": "UI_AvatarIcon_Side_Shenhe",
+      "name": "申鶴",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000064": {
+      "SideIconName": "UI_AvatarIcon_Side_Yunjin",
+      "name": "雲菫",
+      "source": "enka",
+      "Element": "Rock",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000065": {
+      "SideIconName": "UI_AvatarIcon_Side_Shinobu",
+      "name": "久岐忍",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000066": {
+      "SideIconName": "UI_AvatarIcon_Side_Ayato",
+      "name": "神里綾人",
+      "source": "enka",
+      "Element": "Water",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000067": {
+      "SideIconName": "UI_AvatarIcon_Side_Collei",
+      "name": "コレイ",
+      "source": "enka",
+      "Element": "Grass",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000068": {
+      "SideIconName": "UI_AvatarIcon_Side_Dori",
+      "name": "ドリー",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000069": {
+      "SideIconName": "UI_AvatarIcon_Side_Tighnari",
+      "name": "ティナリ",
+      "source": "enka",
+      "Element": "Grass",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000070": {
+      "SideIconName": "UI_AvatarIcon_Side_Nilou",
+      "name": "ニィロウ",
+      "source": "enka",
+      "Element": "Water",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000071": {
+      "SideIconName": "UI_AvatarIcon_Side_Cyno",
+      "name": "セノ",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000072": {
+      "SideIconName": "UI_AvatarIcon_Side_Candace",
+      "name": "キャンディス",
+      "source": "enka",
+      "Element": "Water",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000073": {
+      "SideIconName": "UI_AvatarIcon_Side_Nahida",
+      "name": "ナヒーダ",
+      "source": "enka",
+      "Element": "Grass",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000074": {
+      "SideIconName": "UI_AvatarIcon_Side_Layla",
+      "name": "レイラ",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000075": {
+      "SideIconName": "UI_AvatarIcon_Side_Wanderer",
+      "name": "放浪者",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000076": {
+      "SideIconName": "UI_AvatarIcon_Side_Faruzan",
+      "name": "ファルザン",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000077": {
+      "SideIconName": "UI_AvatarIcon_Side_Yaoyao",
+      "name": "ヨォーヨ",
+      "source": "enka",
+      "Element": "Grass",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000078": {
+      "SideIconName": "UI_AvatarIcon_Side_Alhatham",
+      "name": "アルハイゼン",
+      "source": "enka",
+      "Element": "Grass",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000079": {
+      "SideIconName": "UI_AvatarIcon_Side_Dehya",
+      "name": "ディシア",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000080": {
+      "SideIconName": "UI_AvatarIcon_Side_Mika",
+      "name": "ミカ",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000081": {
+      "SideIconName": "UI_AvatarIcon_Side_Kaveh",
+      "name": "カーヴェ",
+      "source": "enka",
+      "Element": "Grass",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000082": {
+      "SideIconName": "UI_AvatarIcon_Side_Baizhuer",
+      "name": "白朮",
+      "source": "enka",
+      "Element": "Grass",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000083": {
+      "SideIconName": "UI_AvatarIcon_Side_Linette",
+      "name": "リネット",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000084": {
+      "SideIconName": "UI_AvatarIcon_Side_Liney",
+      "name": "リネ",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000085": {
+      "SideIconName": "UI_AvatarIcon_Side_Freminet",
+      "name": "フレミネ",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000086": {
+      "SideIconName": "UI_AvatarIcon_Side_Wriothesley",
+      "name": "リオセスリ",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000087": {
+      "SideIconName": "UI_AvatarIcon_Side_Neuvillette",
+      "name": "ヌヴィレット",
+      "source": "enka",
+      "Element": "Water",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000088": {
+      "SideIconName": "UI_AvatarIcon_Side_Charlotte",
+      "name": "シャルロット",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000089": {
+      "SideIconName": "UI_AvatarIcon_Side_Furina",
+      "name": "フリーナ",
+      "source": "enka",
+      "Element": "Water",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000090": {
+      "SideIconName": "UI_AvatarIcon_Side_Chevreuse",
+      "name": "シュヴルーズ",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000091": {
+      "SideIconName": "UI_AvatarIcon_Side_Navia",
+      "name": "ナヴィア",
+      "source": "enka",
+      "Element": "Rock",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000092": {
+      "SideIconName": "UI_AvatarIcon_Side_Gaming",
+      "name": "嘉明",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000093": {
+      "SideIconName": "UI_AvatarIcon_Side_Liuyun",
+      "name": "閑雲",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000094": {
+      "SideIconName": "UI_AvatarIcon_Side_Chiori",
+      "name": "千織",
+      "source": "enka",
+      "Element": "Rock",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000095": {
+      "SideIconName": "UI_AvatarIcon_Side_Sigewinne",
+      "name": "シグウィン",
+      "source": "enka",
+      "Element": "Water",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000096": {
+      "SideIconName": "UI_AvatarIcon_Side_Arlecchino",
+      "name": "アルレッキーノ",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000097": {
+      "SideIconName": "UI_AvatarIcon_Side_Sethos",
+      "name": "セトス",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000098": {
+      "SideIconName": "UI_AvatarIcon_Side_Clorinde",
+      "name": "クロリンデ",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000099": {
+      "SideIconName": "UI_AvatarIcon_Side_Emilie",
+      "name": "エミリエ",
+      "source": "enka",
+      "Element": "Grass",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000100": {
+      "SideIconName": "UI_AvatarIcon_Side_Kachina",
+      "name": "カチーナ",
+      "source": "enka",
+      "Element": "Rock",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000101": {
+      "SideIconName": "UI_AvatarIcon_Side_Kinich",
+      "name": "キィニチ",
+      "source": "enka",
+      "Element": "Grass",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000102": {
+      "SideIconName": "UI_AvatarIcon_Side_Mualani",
+      "name": "ムアラニ",
+      "source": "enka",
+      "Element": "Water",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000103": {
+      "SideIconName": "UI_AvatarIcon_Side_Xilonen",
+      "name": "シロネン",
+      "source": "enka",
+      "Element": "Rock",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000104": {
+      "SideIconName": "UI_AvatarIcon_Side_Chasca",
+      "name": "チャスカ",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000105": {
+      "SideIconName": "UI_AvatarIcon_Side_Olorun",
+      "name": "オロルン",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000106": {
+      "SideIconName": "UI_AvatarIcon_Side_Mavuika",
+      "name": "マーヴィカ",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000107": {
+      "SideIconName": "UI_AvatarIcon_Side_Citlali",
+      "name": "シトラリ",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000108": {
+      "SideIconName": "UI_AvatarIcon_Side_Lanyan",
+      "name": "藍硯",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000109": {
+      "SideIconName": "UI_AvatarIcon_Side_Mizuki",
+      "name": "夢見月瑞希",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000110": {
+      "SideIconName": "UI_AvatarIcon_Side_Iansan",
+      "name": "イアンサ",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000111": {
+      "SideIconName": "UI_AvatarIcon_Side_Varesa",
+      "name": "ヴァレサ",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000112": {
+      "SideIconName": "UI_AvatarIcon_Side_Escoffier",
+      "name": "エスコフィエ",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000113": {
+      "SideIconName": "UI_AvatarIcon_Side_Ifa",
+      "name": "イファ",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000114": {
+      "SideIconName": "UI_AvatarIcon_Side_SkirkNew",
+      "name": "スカーク",
+      "source": "enka",
+      "Element": "Ice",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000115": {
+      "SideIconName": "UI_AvatarIcon_Side_Dahlia",
+      "name": "ダリア",
+      "source": "enka",
+      "Element": "Water",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000116": {
+      "SideIconName": "UI_AvatarIcon_Side_Ineffa",
+      "name": "イネファ",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000117": {
+      "SideIconName": "UI_AvatarIcon_Side_MannequinBoy",
+      "name": "MannequinBoy",
+      "nameFallback": true,
+      "source": "agd",
+      "QualityType": "QUALITY_ORANGE_SP",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000118": {
+      "SideIconName": "UI_AvatarIcon_Side_MannequinGirl",
+      "name": "MannequinGirl",
+      "nameFallback": true,
+      "source": "agd",
+      "QualityType": "QUALITY_ORANGE_SP",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000119": {
+      "SideIconName": "UI_AvatarIcon_Side_Lauma",
+      "name": "ラウマ",
+      "source": "enka",
+      "Element": "Grass",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000120": {
+      "SideIconName": "UI_AvatarIcon_Side_Flins",
+      "name": "フリンズ",
+      "source": "enka",
+      "Element": "Electric",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000121": {
+      "SideIconName": "UI_AvatarIcon_Side_Aino",
+      "name": "アイノ",
+      "source": "enka",
+      "Element": "Water",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000122": {
+      "SideIconName": "UI_AvatarIcon_Side_Nefer",
+      "name": "ネフェル",
+      "source": "enka",
+      "Element": "Grass",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000123": {
+      "SideIconName": "UI_AvatarIcon_Side_Durin",
+      "name": "ドゥリン",
+      "source": "enka",
+      "Element": "Fire",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000124": {
+      "SideIconName": "UI_AvatarIcon_Side_Jahoda",
+      "name": "ヤフォダ",
+      "source": "enka",
+      "Element": "Wind",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000125": {
+      "SideIconName": "UI_AvatarIcon_Side_Columbina",
+      "name": "Columbina",
+      "nameFallback": true,
+      "source": "agd",
+      "Element": "Water",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000126": {
+      "SideIconName": "UI_AvatarIcon_Side_Zibai",
+      "name": "Zibai",
+      "nameFallback": true,
+      "source": "agd",
+      "Element": "Rock",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_SWORD_ONE_HAND"
+    },
+    "10000127": {
+      "SideIconName": "UI_AvatarIcon_Side_Illuga",
+      "name": "Illuga",
+      "nameFallback": true,
+      "source": "agd",
+      "Element": "Rock",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000128": {
+      "SideIconName": "UI_AvatarIcon_Side_Varka",
+      "name": "Varka",
+      "nameFallback": true,
+      "source": "agd",
+      "Element": "Wind",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CLAYMORE"
+    },
+    "10000129": {
+      "SideIconName": "UI_AvatarIcon_Side_Lohen",
+      "name": "Lohen",
+      "nameFallback": true,
+      "source": "agd",
+      "Element": "Ice",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_POLE"
+    },
+    "10000130": {
+      "SideIconName": "UI_AvatarIcon_Side_Linnea",
+      "name": "Linnea",
+      "nameFallback": true,
+      "source": "agd",
+      "Element": "Rock",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_BOW"
+    },
+    "10000131": {
+      "SideIconName": "UI_AvatarIcon_Side_Nicole",
+      "name": "Nicole",
+      "nameFallback": true,
+      "source": "agd",
+      "Element": "Fire",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000132": {
+      "SideIconName": "UI_AvatarIcon_Side_Prune",
+      "name": "Prune",
+      "nameFallback": true,
+      "source": "agd",
+      "Element": "Wind",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CATALYST"
+    },
+    "10000133": {
+      "source": "manual",
+      "name": "サンドローネ",
+      "SideIconName": "UI_AvatarIcon_Side_Sandrone",
+      "verified": false
+    },
+    "10000901": {
+      "SideIconName": "UI_AvatarIcon_Side_Mavuika",
+      "Element": "Fire",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CLAYMORE",
+      "name": "マーヴィカ（お試し）",
+      "source": "enka"
+    },
+    "10000902": {
+      "SideIconName": "UI_AvatarIcon_Side_Hutao",
+      "Element": "Fire",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_POLE",
+      "name": "胡桃（お試し）",
+      "source": "enka"
+    },
+    "10000903": {
+      "SideIconName": "UI_AvatarIcon_Side_Ineffa",
+      "Element": "Electric",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_POLE",
+      "name": "イネファ",
+      "source": "enka"
+    },
+    "10000904": {
+      "SideIconName": "UI_AvatarIcon_Side_Columbina",
+      "Element": "Fire",
+      "QualityType": "QUALITY_ORANGE",
+      "WeaponType": "WEAPON_CATALYST",
+      "name": "コロンビーナ",
+      "source": "enka"
+    },
+    "11000046": {
+      "SideIconName": "UI_AvatarIcon_Side_Qin",
+      "Element": "Ice",
+      "QualityType": "QUALITY_PURPLE",
+      "WeaponType": "WEAPON_CLAYMORE",
+      "name": "炎神",
+      "source": "enka"
+    }
+  }
+}
