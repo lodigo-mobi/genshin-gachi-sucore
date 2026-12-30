@@ -1,0 +1,10 @@
+{
+  "_note": "どのデータソースにも無いキャラだけ、ここに手動で足します。自動データがあればそちらが優先され、ここは不足分の補完にだけ使われます。",
+  "characters": {
+    "10000133": {
+      "name": "サンドローネ",
+      "SideIconName": "UI_AvatarIcon_Side_Sandrone",
+      "verified": false
+    }
+  }
+}
