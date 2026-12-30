@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>聖遺物スコア計算ツール</title>
+<meta name="description" content="原神の聖遺物のサブオプションを入力するだけで、スコアとランク(SSS〜C)がすぐ分かる無料ツール。強化シミュレーター付き。日英中韓対応。">
+<meta name="claude:search" content="原神の聖遺物のサブオプションを入力してスコアとランク(SSS〜C)を計算するツール。追加スコア対象のプリセット、強化シミュレーター(ランダム強化5000回の期待値とランク到達確率)、履歴保存、画像保存、日本語・英語・中国語・韓国語切替に対応。Genshin Impact artifact score calculator.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--gold:#c8a84b;--gl:#f0d080;--gd:#8a6f28;--bg:#0d0e14;--card:#13151f;--panel:#1a1d2e;--inp:#0f1019;--bd:rgba(200,168,75,.3);--tx:#e8e0d0;--dim:#8a8070;--ok:#60c080;--bad:#e06060;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{margin:0;padding:0;box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;background:var(--bg);color:var(--tx);min-height:100vh;font-size:13px}
+.hd{text-align:center;padding:36px 16px 20px}.eb{font:10px Cinzel,serif;letter-spacing:.5em;color:var(--gd)}
+h1{font:700 clamp(20px,4vw,34px) Cinzel,'Noto Serif JP',serif;background:linear-gradient(135deg,var(--gl),var(--gold),var(--gd));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin:8px 0}
+.sub{color:var(--dim);font-size:12px}.lang{display:flex;justify-content:center;gap:6px;margin-top:12px}
+button,select,input{font:inherit;color:var(--tx)}
+button{background:var(--inp);border:1px solid var(--bd);border-radius:3px;padding:5px 11px;cursor:pointer;color:var(--dim);transition:.2s}
+button:hover{border-color:var(--gold);color:var(--tx)}button.on{background:rgba(200,168,75,.15);border-color:var(--gold);color:var(--gl)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:4px;padding:20px;position:relative}
+.card::before{content:'';position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.55}
+h2{font:600 13px Cinzel,'Noto Serif JP',serif;color:var(--gold);letter-spacing:.12em;margin-bottom:14px}
+h3{font-size:11px;color:var(--dim);margin-bottom:6px}.dim{color:var(--dim);font-size:11px}
+.chips,.opts,.types,.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.opts label{display:flex;gap:5px;align-items:center;cursor:pointer;color:var(--dim)}.opts input{accent-color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.types button{flex:1;min-width:58px;font-size:10px;padding:7px 2px}.types b{display:block;font-size:17px}
+.stars button{border:0;background:none;font-size:20px;padding:2px;color:#2e2e2e}.stars button.on{color:var(--gold)}
+select,input{font-size:16px;background:var(--inp);border:1px solid var(--bd);border-radius:3px;padding:7px 9px;width:100%}
+.sr{display:grid;grid-template-columns:1fr 76px;gap:6px;margin-bottom:2px}.sr input{text-align:right}
+.sr small{grid-column:1/3;min-height:15px;text-align:right;color:var(--dim);font-size:10px;margin-bottom:4px}.sr small.bad,.bad{color:var(--bad)}
+.hint{margin:10px 0;padding:9px 12px;border:1px solid rgba(200,168,75,.2);background:rgba(200,168,75,.06);color:var(--gl);border-radius:3px;line-height:1.6}
+.res{background:var(--panel);display:flex;flex-direction:column;gap:12px}
+.big{text-align:center;padding:6px 0}.score{font:700 68px/1 Cinzel,serif;background:linear-gradient(135deg,var(--gl),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.score.hi{animation:gp 2s ease-in-out infinite}@keyframes gp{50%{filter:drop-shadow(0 0 16px rgba(200,168,75,.9))}}@media(prefers-reduced-motion:reduce){.score.hi{animation:none}}
+.badge{display:inline-block;font:700 13px Cinzel,serif;padding:4px 13px;border-radius:4px;font-style:normal;color:var(--rc);border:1px solid var(--rc);background:rgba(255,255,255,.04)}
+.r-SSS{--rc:#ffe44d}.r-SS{--rc:#ff9800}.r-S{--rc:#ce93d8}.r-A{--rc:#4caf50}.r-B{--rc:#90a4ae}.r-C{--rc:#607d8b}
+.bi,.sr2,.hi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(200,168,75,.08)}
+.bi b,.sr2 b{font:12px Cinzel,serif;color:var(--gl)}.sr2.best{color:var(--gold)}
+.mt{height:5px;background:rgba(200,168,75,.1);border-radius:3px;overflow:hidden}.mt i{display:block;height:100%;background:linear-gradient(90deg,var(--gd),var(--gl));transition:width .5s}
+#guide{font-size:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}#guide div{display:flex;justify-content:space-between;color:var(--rc);opacity:.6;padding:2px 6px;border-radius:3px}#guide .cur{opacity:1;background:rgba(255,255,255,.06);font-weight:700}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.row select{flex:1;min-width:90px;width:auto}
+.pr{display:grid;grid-template-columns:78px 1fr 52px;gap:8px;align-items:center;padding:4px 0;font-size:11px;color:var(--rc)}.pr .pb{height:6px;background:rgba(200,168,75,.1);border-radius:3px;overflow:hidden}.pr i{display:block;height:100%;background:var(--rc)}.pr b{text-align:right}
+.hi small{flex:1;color:var(--dim);font-size:10px;text-align:left}.hi button{padding:1px 8px}
+.av{display:flex;flex-direction:column;align-items:center;font-size:10px;padding:3px 6px}.av img{width:36px;height:36px;display:block}#eq{margin-top:6px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;z-index:9}#modal[hidden]{display:none}#mimg{max-width:100%;max-height:70vh;border:1px solid var(--bd)}
+</style></head><body>
+<header class="hd"><div class="eb">GENSHIN IMPACT</div><h1 data-t="title"></h1><div class="sub" data-t="sub"></div><div class="lang" id="langBar"></div></header>
+<main class="wrap">
+<section class="card"><h2 data-t="cfg"></h2><div class="chips" id="presets"></div><div class="opts" id="opts"></div><p class="dim" id="fm"></p></section>
+<section class="card"><h2 data-t="uid"></h2><div class="row"><input id="uidIn" inputmode="numeric" maxlength="9" style="flex:1;width:auto"><button id="uidGo" data-t="uidgo"></button></div><p class="dim" id="uidSt"></p><div class="chips" id="avs"></div><div id="eq"></div></section>
+<div class="grid">
+<section class="card"><h2 data-t="inp"></h2><div class="types" id="types"></div>
+<div class="stars" id="stars"></div>
+<div id="cmRow" hidden style="margin:6px 0 12px"><h3 data-t="cm"></h3><select id="cm"></select></div>
+<h3 data-t="subn"></h3><div id="subs"></div>
+<div class="hint" id="hint" hidden></div>
+<div class="btns"><button id="clr" data-t="clr"></button><button id="saveH" data-t="save"></button><button id="shot" data-t="img"></button><button id="xs" data-t="xs"></button></div></section>
+<section class="card res" id="res"><h2 data-t="live"></h2><div class="big"><div class="score" id="score">0.0</div><span class="badge r-C" id="badge">C</span></div>
+<div><div id="bd"></div></div><div class="mt"><i id="meter" style="width:0"></i></div><div id="guide"></div></section>
+</div>
+<section class="card"><h2 data-t="sim"></h2>
+<div class="row"><span class="dim" data-t="lv"></span><select id="lv"></select><span class="dim" data-t="pri"></span><select id="pri"></select></div>
+<div id="simOut"></div><p class="dim" style="margin-top:8px" data-t="note"></p></section>
+<section class="card"><h2 data-t="his"></h2><div id="his"></div></section>
+<section class="card"><h2 data-t="how_t"></h2><p class="dim" data-t="how" style="line-height:1.8"></p></section>
+<p class="dim" data-t="foot" style="text-align:center;font-size:10px"></p>
+</main>
+<div id="modal" hidden><img id="mimg" alt=""><p class="dim" data-t="imgh"></p><button id="mc" data-t="close"></button></div>
+<script>
+const $=s=>document.querySelector(s),LG=['ja','en','zh','ko'];
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// f=score factor, m=5★ max roll, w=spawn weight
+const S={cr:{f:2,m:3.89,w:75,n:['会心率%','Crit Rate%','暴击率%','치명타 확률%']},cd:{f:1,m:7.77,w:75,n:['会心ダメ%','Crit DMG%','暴击伤害%','치명타 피해%']},
+atkp:{f:1.33,m:5.83,w:100,n:['攻撃力%','ATK%','攻击%','공격력%']},em:{f:.25,m:23.31,w:100,n:['元素熟知','Elem. Mastery','精通','원소 마스터리']},
+er:{f:.9,m:6.48,w:100,n:['元素チャージ%','Energy Recharge%','充能%','원소 충전%']},hpp:{f:1.33,m:5.83,w:100,n:['HP%','HP%','生命%','체력%']},
+defp:{f:.8,m:7.29,w:100,n:['防御力%','DEF%','防御%','방어력%']},atk:{f:0,m:19.45,w:150,n:['攻撃力','ATK','攻击力','공격력']},
+hp:{f:0,m:298.75,w:150,n:['HP','HP','生命值','체력']},def:{f:0,m:23.15,w:150,n:['防御力','DEF','防御力','방어력']}};
+const IDS=Object.keys(S),EX=['atkp','hpp','defp','em','er'],PRE=[['atkp'],['atkp','er'],['hpp'],['hpp','er'],['em'],['em','er'],['defp']];
+const RK=[[55,'SSS'],[48,'SS'],[40,'S'],[30,'A'],[20,'B'],[0,'C']],SF=[.3,.4,.6,.8,1],MUL=[.7,.8,.9,1],ICO=['🌸','🪶','⌛','🏆','👑'];
+const T={title:['聖遺物スコア計算ツール','Artifact Score Calculator','圣遗物评分计算器','성유물 점수 계산기'],
+sub:['攻撃・HP・熟知・チャージ盛り対応','ATK / HP / EM / ER builds','支持攻击/生命/精通/充能','공격·체력·원마·충전 지원'],
+cfg:['スコア設定（会心率・会心ダメは常に計算／追加は最大2つ）','Score settings (Crit always counts, up to 2 extra)','评分设置(暴击始终计入,额外最多2个)','점수 설정 (치명타 항상 계산, 추가 최대 2개)'],
+inp:['聖遺物情報','Artifact','圣遗物信息','성유물 정보'],cm:['冠のメイン','Circlet main','理冠主词条','왕관 주옵션'],subn:['サブオプション','Substats','副词条','부옵션'],
+pick:['— 選択','— Select','— 选择','— 선택'],clr:['クリア','Clear','清除','초기화'],save:['履歴に保存','Save','保存记录','기록 저장'],img:['画像で保存','Image','保存图片','이미지 저장'],
+imgh:['長押し（右クリック）で画像を保存','Long-press / right-click to save','长按(右键)保存图片','길게 누르기(우클릭)로 저장'],close:['閉じる','Close','关闭','닫기'],
+live:['リアルタイムスコア','Live Score','实时评分','실시간 점수'],tot:['内訳','Breakdown','明细','세부 내역'],emp:['サブオプションを入力してください','Enter substats','请输入副词条','부옵션을 입력하세요'],
+bad:['値が不自然','Invalid value','数值异常','값 이상'],rl:['回','roll','次','회'],main:['冠メイン','Circlet main','冠主词条','왕관 주옵'],
+sim:['強化シミュレーター（1回ごとにランダム強化を5000回試行）','Upgrade Simulator (5000 random runs)','强化模拟器(随机模拟5000次)','강화 시뮬레이터 (5000회 무작위)'],
+lv:['現在の強化値','Level','当前等级','현재 강화'],pri:['理想の追加先','Ideal stat','理想词条','이상 스탯'],rem:['残り強化回数','Upgrades left','剩余强化','남은 강화'],
+exp:['期待スコア（平均）','Expected score','期望评分','기대 점수'],up:['上振れ（上位10%）','Lucky (top 10%)','欧(前10%)','상위 10%'],ideal:['理想（全て最大ロール）','Best case','理想上限','이상 최대'],
+note:['※ランク基準は5★用。サブの出現率は実ゲームの重みで計算（メイン除外は未考慮）。','Ranks are tuned for 5★. Main stat exclusion is not modeled.','评级基准针对5★。未考虑主词条排除。','등급은 5★ 기준. 주옵션 제외는 미반영.'],
+his:['履歴（スコア順・最大30件・この端末に保存）','History (sorted by score, saved on this device)','记录(按评分排序,保存在本设备)','기록 (점수순, 이 기기에 저장)'],hemp:['まだ保存がありません','Nothing saved yet','暂无记录','저장된 기록 없음'],hclr:['全て削除','Delete all','全部删除','전체 삭제'],
+xs:['Xでシェア','Share on X','分享到X','X로 공유'],
+how:['サブオプションの強さを1つの数字にして、聖遺物の当たり外れを比べるための目安です。式は 会心率×2 ＋ 会心ダメージ ＋ 攻撃力％×1.33（追加スコア対象を選ぶと、その分も加算）。冠のメインが会心率なら+12.4、会心ダメージなら+12.0を足します。ランクはSSS 55以上、SS 48、S 40、A 30、B 20です。強化シミュレーターは、残りの強化をランダムに5000回試した結果で、実際の結果を保証するものではありません。','A rough guide that turns substats into one number so you can compare artifacts. Formula: CRIT Rate×2 + CRIT DMG + ATK%×1.33, plus any extra stats you enable. A circlet with CRIT Rate main adds 12.4, CRIT DMG main adds 12.0. Ranks: SSS 55+, SS 48, S 40, A 30, B 20. The simulator runs 5000 random upgrades and does not guarantee real results.','把副词条的强度换算成一个数字,用来比较圣遗物。公式:暴击率×2＋暴击伤害＋攻击力%×1.33(可选额外计分词条)。头冠主词条为暴击率+12.4,暴击伤害+12.0。评级:SSS 55以上、SS 48、S 40、A 30、B 20。模拟器随机强化5000次,不保证实际结果。','부옵션의 강도를 하나의 숫자로 바꿔 성유물을 비교하는 기준입니다. 공식: 치명타 확률×2 + 치명타 피해 + 공격력%×1.33 (추가 스탯 선택 가능). 왕관 메인이 치확이면 +12.4, 치피면 +12.0. 등급: SSS 55+, SS 48, S 40, A 30, B 20. 시뮬레이터는 5000회 무작위 강화 결과이며 실제 결과를 보장하지 않습니다.'],
+how_t:['スコアの考え方','How scoring works','评分说明','점수 계산 방식'],
+foot:['非公式のファンツールです。© All rights reserved by miHoYo. Other properties belong to their respective owners.','Unofficial fan tool. © All rights reserved by miHoYo. Other properties belong to their respective owners.','非官方粉丝工具。© All rights reserved by miHoYo. Other properties belong to their respective owners.','비공식 팬 도구입니다. © All rights reserved by miHoYo. Other properties belong to their respective owners.'],
+many:['⚠ ロール数が9回を超えています','⚠ More than 9 rolls','⚠ 超过9次','⚠ 9회 초과'],
+slots:[['生の花','死の羽','時の砂','空の盃','理の冠'],['Flower','Plume','Sands','Goblet','Circlet'],['生之花','死之羽','时之沙','空之杯','理之冠'],['생명의 꽃','죽음의 깃털','시간의 모래','공간의 성배','이성의 왕관']],
+uid:['UID連携（Enka.Network）','UID Import (Enka.Network)','UID导入(Enka.Network)','UID 연동 (Enka.Network)'],
+uidgo:['取得','Fetch','获取','가져오기'],uidph:['UID（9桁）','UID (9 digits)','UID(9位)','UID (9자리)'],
+uidbad:['UIDは9桁の数字で入力してください','UID must be 9 digits','UID须为9位数字','UID는 9자리 숫자여야 합니다'],
+load:['取得中…','Loading…','获取中…','가져오는 중…'],uerr:['取得に失敗しました。コード','Failed. Code','获取失败。代码','실패. 코드'],
+uneto:['通信に失敗しました。ブラウザのコンソール(F12)にCORSのエラーが出ている場合は、コード内の API にプロキシのURLを設定してください','Request failed. If the console (F12) shows a CORS error, set a proxy URL in the API constant in the code','请求失败。若控制台(F12)出现CORS错误,请在代码的 API 中设置代理URL','요청 실패. 콘솔(F12)에 CORS 오류가 있으면 코드의 API에 프록시 URL을 설정하세요'],
+uidno:['キャラを取得できません。ゲーム内で「キャラ詳細表示」をオンにして、キャラを展示してください','No characters found. Turn on character showcase in game and add characters','没有角色数据。请在游戏内开启角色展柜并放入角色','캐릭터가 없습니다. 게임에서 캐릭터 상세 표시를 켜고 캐릭터를 전시하세요'],
+tocalc:['計算機へ','To calculator','载入','불러오기'],sum:['合計スコア','Total','合计','합계'],
+hint:[(r,d,x,y)=>`${r}まであと ${d}pt ― 会心率 +${x}% か 会心ダメ +${y}% で到達`,(r,d,x,y)=>`${d} pt to ${r}: +${x}% Crit Rate or +${y}% Crit DMG`,(r,d,x,y)=>`距${r}还差${d}分:暴击率+${x}%或暴伤+${y}%`,(r,d,x,y)=>`${r}까지 ${d}점: 치확 +${x}% 또는 치피 +${y}%`]};
+let lang=ld('gas_l','ja'),sel=new Set(ld('gas_s',['atkp'])),star=5,slot=0,hist=ld('gas_h',[]);
+const li=()=>LG.indexOf(lang),t=k=>T[k][li()],nm=i=>S[i].n[li()],rank=s=>RK.find(r=>s>=r[0])[1],cnt=i=>i==='cr'||i==='cd'||sel.has(i),mx=i=>S[i].m*SF[star-1];
+function setLang(l){lang=l;sv('gas_l',l);document.documentElement.lang=l;document.title=t('title');
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ $('#langBar').innerHTML=['日本語','EN','中文','한국어'].map((x,i)=>`<button class="${LG[i]===l?'on':''}" data-l="${LG[i]}">${x}</button>`).join('');
+ $('#types').innerHTML=ICO.map((c,i)=>`<button class="${i===slot?'on':''}" data-s="${i}"><b>${c}</b>${T.slots[li()][i]}</button>`).join('');
+ const cv=$('#cm').value;$('#cm').innerHTML=`<option value="">${t('pick')}</option>`+['cr','cd','em'].map(i=>`<option value="${i}">${nm(i)}</option>`).join('');$('#cm').value=cv;
+ const pv=$('#pri').value||'cr';$('#pri').innerHTML=IDS.slice(0,7).map(i=>`<option value="${i}">${nm(i)}</option>`).join('');$('#pri').value=pv;
+ $('#uidIn').placeholder=t('uidph');fillSel();opts();renderHis();render()}
+function opts(){$('#presets').innerHTML=PRE.map((p,i)=>`<button class="${p.length===sel.size&&p.every(x=>sel.has(x))?'on':''}" data-p="${i}">${p.map(nm).join(' + ')}</button>`).join('');
+ $('#opts').innerHTML=EX.map(i=>`<label><input type="checkbox" data-o="${i}"${sel.has(i)?' checked':''}>${nm(i)}</label>`).join('');
+ $('#fm').textContent=['cr','cd',...sel].map(i=>`${nm(i)} ×${S[i].f}`).join('  /  ')+'  /  '+T.main[li()]+' CR +12.4, CD +12.0';sv('gas_s',[...sel])}
+function fillSel(){const c=[0,1,2,3].map(i=>$('#s'+i).value);[0,1,2,3].forEach(i=>{$('#s'+i).innerHTML=`<option value="">${t('pick')} ${i+1}</option>`+IDS.map(id=>`<option value="${id}"${c.some((x,j)=>x===id&&j!==i)?' disabled':''}>${nm(id)}</option>`).join('');$('#s'+i).value=c[i]})}
+function lvOpts(){const o=[];for(let i=0;i<=star;i++)o.push(`<option value="${i*4}">+${i*4}</option>`);$('#lv').innerHTML=o.join('');$('#lv').value=star*4}
+function calc(){const bd=[],subs=[];let tot=0,minR=0;
+ for(let i=0;i<4;i++){const id=$('#s'+i).value,v=parseFloat($('#v'+i).value),inf=$('#i'+i);inf.textContent='';inf.className='';
+  if(!id||!(v>0))continue;subs.push([id,v]);const m=mx(id),lo=Math.max(1,Math.ceil(v/m-.02)),hi=Math.floor(v/(.7*m)+.02);
+  if(lo>hi||lo>6){inf.textContent='⚠ '+t('bad');inf.className='bad'}else{inf.textContent=`≈ ${lo===hi?lo:lo+'–'+hi} ${t('rl')}`;minR+=lo}
+  if(!cnt(id))continue;const p=Math.round(v*S[id].f*10)/10;bd.push([nm(id),v,p]);tot+=p}
+ if(slot===4){const c=$('#cm').value;if(c==='cr'||c==='cd'){const p=c==='cr'?12.4:12;tot+=p;bd.push([t('main')+' '+nm(c),'',p])}}
+ return{tot:Math.round(tot*10)/10,bd,subs,warn:minR>9}}
+function render(){const{tot,bd,warn}=calc(),r=rank(tot);$('#score').textContent=tot.toFixed(1);$('#score').classList.toggle('hi',tot>=55);
+ $('#badge').className='badge r-'+r;$('#badge').textContent=r;$('#meter').style.width=Math.min(100,tot/65*100)+'%';
+ $('#bd').innerHTML=`<h3>${t('tot')}</h3>`+(bd.length?bd.map(b=>`<div class="bi"><span>${b[0]}${b[1]!==''?': '+b[1]:''}</span><b>+${b[2].toFixed(1)}</b></div>`).join(''):`<p class="dim">${t('emp')}</p>`)+(warn?`<p class="bad" style="margin-top:6px">${t('many')}</p>`:'');
+ $('#guide').innerHTML=RK.map(([s,n])=>`<div class="r-${n}${n===r?' cur':''}"><span>${n}</span><span>${s}+</span></div>`).join('');
+ const nx=[...RK].reverse().find(x=>x[0]>tot),h=$('#hint');if(!nx||!tot)h.hidden=true;else{const d=Math.round((nx[0]-tot)*10)/10;h.hidden=false;h.textContent=T.hint[li()](nx[1],d,(d/2).toFixed(1),d.toFixed(1))}
+ sim(tot);renderEq()}
+function sim(tot){const o=$('#simOut'),lv=+$('#lv').value,ids=[0,1,2,3].map(i=>$('#s'+i).value).filter(Boolean),rem=Math.max(0,star-lv/4);
+ if(!ids.length){o.innerHTML=`<p class="dim">${t('emp')}</p>`;return}
+ const N=5000,res=[],pool0=IDS.filter(i=>!ids.includes(i));
+ for(let k=0;k<N;k++){let s=tot,cur=ids.slice(),p=pool0.slice();for(let j=0;j<rem;j++){let id;
+  if(cur.length<4){const w=p.reduce((a,i)=>a+S[i].w,0);let x=Math.random()*w;id=p.find(i=>(x-=S[i].w)<0)||p[p.length-1];p=p.filter(i=>i!==id);cur.push(id)}else id=cur[Math.random()*4|0];
+  if(cnt(id))s+=mx(id)*MUL[Math.random()*4|0]*S[id].f}res.push(s)}
+ res.sort((a,b)=>a-b);const mean=res.reduce((a,b)=>a+b,0)/N,p90=res[N*.9|0],pi=$('#pri').value,ideal=tot+(cnt(pi)?rem*mx(pi)*S[pi].f:0);
+ const bg=s=>`<i class="badge r-${rank(s)}">${rank(s)}</i>`,row=(l,v,b)=>`<div class="sr2${b?' best':''}"><span>${l}</span><b>${v}</b></div>`;
+ o.innerHTML=row(t('rem'),rem)+row(t('exp'),mean.toFixed(1)+' '+bg(mean))+row(t('up'),p90.toFixed(1)+' '+bg(p90))+row(`${t('ideal')} (${nm(pi)})`,ideal.toFixed(1)+' '+bg(ideal),1)+
+ RK.filter(x=>x[0]>tot).reverse().map(([s,n])=>{const p=res.filter(x=>x>=s).length/N*100;return`<div class="pr r-${n}"><span>${n} ≥ ${s}</span><div class="pb"><i style="width:${p}%"></i></div><b>${p.toFixed(1)}%</b></div>`}).join('')}
+function renderHis(){const h=hist.slice().sort((a,b)=>b.s-a.s);$('#his').innerHTML=h.length?h.map(x=>`<div class="hi"><span>${ICO[x.sl]} ${T.slots[li()][x.sl]}</span><b style="font:13px Cinzel,serif;color:var(--gl)">${x.s.toFixed(1)}</b><i class="badge r-${x.r}">${x.r}</i><small>${x.u.map(([i,v])=>nm(i)+' '+v).join(' / ')}</small><button data-d="${x.id}" aria-label="delete">×</button></div>`).join('')+`<button id="hc" style="margin-top:10px">${t('hclr')}</button>`:`<p class="dim">${t('hemp')}</p>`}
+// ★UID取得先。CORSで失敗する場合は自分のプロキシURL（例: 'https://xxxx.workers.dev/?uid={uid}'）に変える
+const API='https://enka.network/api/uid/{uid}';
+const PM={FIGHT_PROP_CRITICAL:'cr',FIGHT_PROP_CRITICAL_HURT:'cd',FIGHT_PROP_ATTACK_PERCENT:'atkp',FIGHT_PROP_ELEMENT_MASTERY:'em',FIGHT_PROP_CHARGE_EFFICIENCY:'er',FIGHT_PROP_HP_PERCENT:'hpp',FIGHT_PROP_DEFENSE_PERCENT:'defp',FIGHT_PROP_ATTACK:'atk',FIGHT_PROP_HP:'hp',FIGHT_PROP_DEFENSE:'def'},EQ=['EQUIP_BRACER','EQUIP_NECKLACE','EQUIP_SHOES','EQUIP_RING','EQUIP_DRESS'];
+let CH=null,AV=[],ai=0,UC={};
+const st=(m,bad)=>{const e=$('#uidSt');e.textContent=m;e.className=bad?'bad':'dim'};
+async function go(){const u=$('#uidIn').value.trim();if(!/^\d{9}$/.test(u)){st(t('uidbad'),1);return}
+ st(t('load'));let d;
+ try{const c=UC[u];if(c&&c.x>Date.now())d=c.d;else{const r=await fetch(API.replace('{uid}',u));
+  if(!r.ok){st(t('uerr')+' '+r.status,1);return}d=await r.json();UC[u]={d,x:Date.now()+(d.ttl||60)*1000}}}
+ catch(e){st(t('uneto'),1);return}
+ if(!CH)try{CH=await(await fetch('https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/characters.json')).json()}catch(e){CH={}}
+ AV=d.avatarInfoList||[];ai=0;const p=d.playerInfo||{};
+ st(AV.length?(p.nickname||u)+'  AR'+(p.level||''):t('uidno'),!AV.length);renderAv();renderEq()}
+function renderAv(){$('#avs').innerHTML=AV.map((a,i)=>{const c=CH&&CH[a.avatarId],lv=a.propMap&&a.propMap['4001']?a.propMap['4001'].val:'';
+ return`<button class="av${i===ai?' on':''}" data-a="${i}">${c&&c.SideIconName?`<img src="https://enka.network/ui/${c.SideIconName}.png" alt="">`:a.avatarId}<span>Lv.${lv}</span></button>`}).join('')}
+function eqs(){const a=AV[ai];return a?(a.equipList||[]).filter(e=>e.flat&&e.flat.itemType==='ITEM_RELIQUARY'&&EQ.includes(e.flat.equipType)).sort((x,y)=>EQ.indexOf(x.flat.equipType)-EQ.indexOf(y.flat.equipType)):[]}
+function sc(e){const f=e.flat;let s=0;(f.reliquarySubstats||[]).forEach(x=>{const i=PM[x.appendPropId];if(i&&cnt(i))s+=x.statValue*S[i].f});
+ if(f.equipType==='EQUIP_DRESS'){const m=PM[f.reliquaryMainstat&&f.reliquaryMainstat.mainPropId];if(m==='cr')s+=12.4;if(m==='cd')s+=12}return Math.round(s*10)/10}
+function renderEq(){const l=eqs(),o=$('#eq');if(!l.length){o.innerHTML='';return}let tot=0;
+ o.innerHTML=l.map(e=>{const f=e.flat,s=sc(e),r=rank(s),k=EQ.indexOf(f.equipType);tot+=s;
+  return`<div class="hi"><span>${ICO[k]} ${T.slots[li()][k]} ★${f.rankLevel} +${(e.reliquary&&e.reliquary.level||1)-1}</span><b style="font:13px Cinzel,serif;color:var(--gl)">${s.toFixed(1)}</b><i class="badge r-${r}">${r}</i><small>${(f.reliquarySubstats||[]).map(x=>PM[x.appendPropId]?nm(PM[x.appendPropId])+' '+x.statValue:'').join(' / ')}</small><button data-e="${AV[ai].equipList.indexOf(e)}">${t('tocalc')}</button></div>`}).join('')+
+ `<div class="sr2 best"><span>${t('sum')}</span><b>${(Math.round(tot*10)/10).toFixed(1)}</b></div>`}
+function loadEq(k){const e=AV[ai].equipList[k],f=e.flat,sl=EQ.indexOf(f.equipType);if(sl<0)return;
+ slot=sl;star=f.rankLevel||5;document.querySelectorAll('#stars button').forEach(x=>x.classList.toggle('on',+x.dataset.st<=star));lvOpts();
+ $('#lv').value=Math.min((e.reliquary&&e.reliquary.level||1)-1,star*4);
+ const su=(f.reliquarySubstats||[]).filter(x=>PM[x.appendPropId]).slice(0,4);
+ for(let i=0;i<4;i++){$('#s'+i).value=su[i]?PM[su[i].appendPropId]:'';$('#v'+i).value=su[i]?su[i].statValue:''}
+ const m=PM[f.reliquaryMainstat&&f.reliquaryMainstat.mainPropId];$('#cm').value=sl===4&&['cr','cd','em'].includes(m)?m:'';$('#cmRow').hidden=sl!==4;
+ setLang(lang);$('#types').scrollIntoView({block:'center'})}
+// build
+$('#subs').innerHTML=[0,1,2,3].map(i=>`<div class="sr"><select id="s${i}"></select><input id="v${i}" type="number" step="0.1" min="0" inputmode="decimal" placeholder="0.0"><small id="i${i}"></small></div>`).join('');
+['cr','cd','atkp','em'].forEach((v,i)=>$('#s'+i).innerHTML=`<option value="${v}">${v}</option>`);['cr','cd','atkp','em'].forEach((v,i)=>$('#s'+i).value=v);
+$('#stars').innerHTML=[1,2,3,4,5].map(n=>`<button class="on" data-st="${n}" aria-label="${n}★">★</button>`).join('');lvOpts();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.l)setLang(d.l);
+ else if(d.s!==undefined){slot=+d.s;$('#cmRow').hidden=slot!==4;setLang(lang)}
+ else if(d.st){star=+d.st;document.querySelectorAll('#stars button').forEach(x=>x.classList.toggle('on',+x.dataset.st<=star));lvOpts();render()}
+ else if(d.p!==undefined){sel=new Set(PRE[+d.p]);opts();render()}
+ else if(d.d){hist=hist.filter(x=>x.id!=d.d);sv('gas_h',hist);renderHis()}
+ else if(b.id==='hc'){hist=[];sv('gas_h',hist);renderHis()}
+ else if(b.id==='clr'){[0,1,2,3].forEach(i=>{$('#s'+i).value='';$('#v'+i).value=''});$('#cm').value='';fillSel();render()}
+ else if(b.id==='saveH'){const{tot,subs}=calc();if(!subs.length)return;hist.unshift({id:Date.now(),sl:slot,s:tot,r:rank(tot),u:subs});hist=hist.slice(0,30);sv('gas_h',hist);renderHis()}
+ else if(b.id==='xs'){const r=calc().tot;window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(t('title')+': '+r.toFixed(1)+' ('+rank(r)+')'),'_blank','noopener')}
+ else if(b.id==='shot'){html2canvas($('#res'),{backgroundColor:'#1a1d2e',scale:2}).then(c=>{$('#mimg').src=c.toDataURL('image/png');$('#modal').hidden=false}).catch(()=>alert('Error'))}
+ else if(b.id==='uidGo')go()
+ else if(d.a!==undefined){ai=+d.a;renderAv();renderEq()}
+ else if(d.e!==undefined)loadEq(+d.e)
+ else if(b.id==='mc')$('#modal').hidden=true});
+document.addEventListener('change',e=>{const o=e.target.dataset.o;
+ if(o){if(e.target.checked){if(sel.size>=2){e.target.checked=false;return}sel.add(o)}else sel.delete(o);opts();render()}
+ else if(/^s\d$/.test(e.target.id)){fillSel();render()}else if(['cm','lv','pri'].includes(e.target.id))render()});
+$('#subs').addEventListener('input',render);$('#uidIn').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+setLang(lang);
+</script></body></html>
