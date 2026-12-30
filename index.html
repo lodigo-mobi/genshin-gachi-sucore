@@ -152,11 +152,12 @@ async function go(){const u=$('#uidIn').value.trim();if(!/^\d{9}$/.test(u)){st(t
  try{const c=UC[u];if(c&&c.x>Date.now())d=c.d;else{const r=await fetch(API.replace('{uid}',u));
   if(!r.ok){st(t('uerr')+' '+r.status,1);return}d=await r.json();UC[u]={d,x:Date.now()+(d.ttl||60)*1000}}}
  catch(e){st(t('uneto'),1);return}
- if(!CH)try{CH=await(await fetch('https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/characters.json')).json()}catch(e){CH={}}
- AV=d.avatarInfoList||[];ai=0;const p=d.playerInfo||{};
+ if(!CH){try{const r=await fetch('data/characters.json?v='+Date.now());CH=(await r.json()).characters||{}}catch(e){CH={}}
+ if(!Object.keys(CH).length)try{CH=await(await fetch('https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/characters.json')).json()}catch(e){CH={}}}
+ V=(d.avatarInfoList||[]).map(a=>Object.assign({},a,{avatarId:a.avatarId||a.avatarID}));ai=0;const p=d.playerInfo||{};
  st(AV.length?(p.nickname||u)+'  AR'+(p.level||''):t('uidno'),!AV.length);renderAv();renderEq()}
 function renderAv(){$('#avs').innerHTML=AV.map((a,i)=>{const c=CH&&CH[a.avatarId],lv=a.propMap&&a.propMap['4001']?a.propMap['4001'].val:'';
- return`<button class="av${i===ai?' on':''}" data-a="${i}">${c&&c.SideIconName?`<img src="https://enka.network/ui/${c.SideIconName}.png" alt="">`:a.avatarId}<span>Lv.${lv}</span></button>`}).join('')}
+ return`<button class="av${i===ai?' on':''}" data-a="${i}">${c&&c.SideIconName?`<img src="https://enka.network/ui/${c.SideIconName}.png" alt="">`:'未登録'}<span>Lv.${lv}</span></button>`}).join('')}
 function eqs(){const a=AV[ai];return a?(a.equipList||[]).filter(e=>e.flat&&e.flat.itemType==='ITEM_RELIQUARY'&&EQ.includes(e.flat.equipType)).sort((x,y)=>EQ.indexOf(x.flat.equipType)-EQ.indexOf(y.flat.equipType)):[]}
 function sc(e){const f=e.flat;let s=0;(f.reliquarySubstats||[]).forEach(x=>{const i=PM[x.appendPropId];if(i&&cnt(i))s+=x.statValue*S[i].f});
  if(f.equipType==='EQUIP_DRESS'){const m=PM[f.reliquaryMainstat&&f.reliquaryMainstat.mainPropId];if(m==='cr')s+=12.4;if(m==='cd')s+=12}return Math.round(s*10)/10}
