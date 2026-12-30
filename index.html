@@ -141,8 +141,8 @@ function sim(tot){const o=$('#simOut'),lv=+$('#lv').value,ids=[0,1,2,3].map(i=>$
  o.innerHTML=row(t('rem'),rem)+row(t('exp'),mean.toFixed(1)+' '+bg(mean))+row(t('up'),p90.toFixed(1)+' '+bg(p90))+row(`${t('ideal')} (${nm(pi)})`,ideal.toFixed(1)+' '+bg(ideal),1)+
  RK.filter(x=>x[0]>tot).reverse().map(([s,n])=>{const p=res.filter(x=>x>=s).length/N*100;return`<div class="pr r-${n}"><span>${n} ≥ ${s}</span><div class="pb"><i style="width:${p}%"></i></div><b>${p.toFixed(1)}%</b></div>`}).join('')}
 function renderHis(){const h=hist.slice().sort((a,b)=>b.s-a.s);$('#his').innerHTML=h.length?h.map(x=>`<div class="hi"><span>${ICO[x.sl]} ${T.slots[li()][x.sl]}</span><b style="font:13px Cinzel,serif;color:var(--gl)">${x.s.toFixed(1)}</b><i class="badge r-${x.r}">${x.r}</i><small>${x.u.map(([i,v])=>nm(i)+' '+v).join(' / ')}</small><button data-d="${x.id}" aria-label="delete">×</button></div>`).join('')+`<button id="hc" style="margin-top:10px">${t('hclr')}</button>`:`<p class="dim">${t('hemp')}</p>`}
-// ★UID取得先。CORSで失敗する場合は自分のプロキシURL（例: 'https://xxxx.workers.dev/?uid={uid}'）に変える
-const API='https://enka.network/api/uid/{uid}';
+// ★UID取得先。CORSで失敗する場合は自分のプロキシURL（例: 'https://xxxx.workers.dev/?uid={uid}'
+const API='https://mhyou-nokouji.nijni-todkeba-llna.workers.dev/{uid}';
 const PM={FIGHT_PROP_CRITICAL:'cr',FIGHT_PROP_CRITICAL_HURT:'cd',FIGHT_PROP_ATTACK_PERCENT:'atkp',FIGHT_PROP_ELEMENT_MASTERY:'em',FIGHT_PROP_CHARGE_EFFICIENCY:'er',FIGHT_PROP_HP_PERCENT:'hpp',FIGHT_PROP_DEFENSE_PERCENT:'defp',FIGHT_PROP_ATTACK:'atk',FIGHT_PROP_HP:'hp',FIGHT_PROP_DEFENSE:'def'},EQ=['EQUIP_BRACER','EQUIP_NECKLACE','EQUIP_SHOES','EQUIP_RING','EQUIP_DRESS'];
 let CH=null,AV=[],ai=0,UC={};
 const st=(m,bad)=>{const e=$('#uidSt');e.textContent=m;e.className=bad?'bad':'dim'};
