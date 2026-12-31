@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """原神キャラクターデータの自動更新。Enka.Network + AnimeGameData を統合し data/characters.json を作る。"""
-import datetime, hashlib, json, os, sys, urllib.request
+import datetime, hashlib, json, os, sys, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'characters.json')
 MAN = os.path.join(ROOT, 'data', 'manual.json')
 ENKA = 'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/'
 AGD = 'https://raw.githubusercontent.com/DimbreathBot/AnimeGameData/master/ExcelBinOutput/'
+ICON = 'https://enka.network/ui/'
 UA = {'User-Agent': 'artifact-score-site-updater/1.0'}
 
 
@@ -17,6 +18,36 @@ def fetch(url):
     except Exception as e:  # 取得失敗でも止めない
         print('WARN fetch failed:', url, e)
         return None
+
+
+def exists(url):  # True=存在 / False=404 / None=通信できず判定不能
+    try:
+        req = urllib.request.Request(url, headers=UA, method='HEAD')
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status == 200
+    except urllib.error.HTTPError as e:
+        return False if e.code == 404 else None
+    except Exception:
+        return None
+
+
+def verify_icons(chars):
+    """アイコン画像が本当に存在するか確認し、無ければ別名を試す。確認済みは再確認しない。"""
+    for e in chars.values():
+        icon = e.get('SideIconName')
+        if not icon or e.get('iconVerified'):
+            continue
+        base = icon.replace('UI_AvatarIcon_Side_', '').replace('UI_AvatarIcon_', '')
+        for c in dict.fromkeys([icon, 'UI_AvatarIcon_' + base]):
+            r = exists(ICON + c + '.png')
+            if r:
+                e['SideIconName'], e['iconVerified'] = c, True
+                e.pop('iconMissing', None)
+                break
+            if r is None:  # 通信エラーは判定しない
+                break
+        else:
+            e['iconMissing'] = True
 
 
 def cid(x):  # IDは文字列・数値どちらでも同じ文字列に統一
@@ -83,6 +114,8 @@ def from_agd():
 def merge_entry(old, new):
     e = dict(old or {})
     for k, v in new.items():
+        if k == 'SideIconName' and e.get('iconVerified'):
+            continue  # 確認済みのアイコン名は保持
         if k == 'name' and new.get('nameFallback') and e.get('name') and not e.get('nameFallback'):
             continue  # 本物の名前を仮の名前で上書きしない
         e[k] = v
@@ -119,9 +152,13 @@ def main():
         if not i:
             continue
         cur = merged.setdefault(i, {'source': 'manual'})
+        redo = cur.get('source') == 'manual'  # 手動だけのキャラは最新の手動データに更新
         for k, val in v.items():
-            if k not in cur or cur[k] in (None, ''):
+            if redo or k not in cur or cur[k] in (None, ''):
                 cur[k] = val
+                if redo and k == 'SideIconName':
+                    cur.pop('iconVerified', None)
+    verify_icons(merged)
     merged = dict(sorted(merged.items()))
     version = hashlib.sha1(json.dumps(merged, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
     added = sorted(set(merged) - set(prev))
