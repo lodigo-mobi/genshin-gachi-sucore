@@ -8,6 +8,8 @@ MAN = os.path.join(ROOT, 'data', 'manual.json')
 ENKA = 'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/'
 AGD = 'https://raw.githubusercontent.com/DimbreathBot/AnimeGameData/master/ExcelBinOutput/'
 ICON = 'https://enka.network/ui/'
+HAKUSH = 'https://api.hakush.in/gi/data/character.json'
+YATTA = 'https://gi.yatta.moe/api/v2/jp/avatar'
 UA = {'User-Agent': 'artifact-score-site-updater/1.0'}
 
 
@@ -38,7 +40,7 @@ def verify_icons(chars):
         if not icon or e.get('iconVerified'):
             continue
         base = icon.replace('UI_AvatarIcon_Side_', '').replace('UI_AvatarIcon_', '')
-        for c in dict.fromkeys([icon, 'UI_AvatarIcon_' + base]):
+        for c in dict.fromkeys([icon, 'UI_AvatarIcon_Side_' + base, 'UI_AvatarIcon_' + base]):
             r = exists(ICON + c + '.png')
             if r:
                 e['SideIconName'], e['iconVerified'] = c, True
@@ -85,6 +87,56 @@ def from_enka():
         out[i] = {k2: v2 for k2, v2 in e.items() if v2 is not None}
         out[i]['source'] = 'enka'
     return out
+
+
+def side_name(icon):
+    """どの形式のアイコン名からでも UI_AvatarIcon_Side_xxx を作る（内部名はそのまま使う）。"""
+    if not icon or not str(icon).startswith('UI_AvatarIcon_'):
+        return None
+    base = str(icon)[len('UI_AvatarIcon_'):]
+    base = base[len('Side_'):] if base.startswith('Side_') else base
+    return 'UI_AvatarIcon_Side_' + base.replace('_Circle', '')
+
+
+def from_community(url, label):
+    """Hakush / Yatta など、ID→アイコン内部名を持つ公開データ。形式が違っても落ちないよう防御的に読む。"""
+    try:
+        doc = fetch(url)
+        if doc is None:
+            return None
+        if isinstance(doc, dict):
+            for key in ('data', 'items'):
+                if isinstance(doc.get(key), (dict, list)):
+                    doc = doc[key]
+            if isinstance(doc, dict) and isinstance(doc.get('items'), (dict, list)):
+                doc = doc['items']
+        pairs = doc.items() if isinstance(doc, dict) else [(None, v) for v in doc if isinstance(v, dict)]
+        out = {}
+        for k, v in pairs:
+            if not isinstance(v, dict):
+                continue
+            i = cid(pick(v, 'id', 'avatarId') or k)
+            side = side_name(pick(v, 'icon', 'iconName'))
+            if not i or not side or not (10000002 <= int(i) <= 10000899):
+                continue
+            r = {'SideIconName': side, 'source': label}
+            nm_ = pick(v, 'JP', 'name')
+            if isinstance(nm_, str) and nm_:
+                r['name'] = nm_
+            else:
+                r['name'], r['nameFallback'] = side.replace('UI_AvatarIcon_Side_', ''), True
+            el = pick(v, 'element')
+            if isinstance(el, str):
+                r['Element'] = el
+            rank = pick(v, 'rank', 'rarity')
+            if rank in (4, 5, '4', '5'):
+                r['QualityType'] = 'QUALITY_ORANGE' if int(rank) == 5 else 'QUALITY_PURPLE'
+            out[i] = r
+        print(label, 'キャラ数', len(out))
+        return out
+    except Exception as e:  # どんな形式でもサイトを止めない
+        print('WARN', label, 'parse failed:', e)
+        return None
 
 
 def from_agd():
@@ -134,12 +186,13 @@ def main():
             print('WARN old data unreadable:', e)
     prev = prev_doc.get('characters', {})
     enka, agd = from_enka(), from_agd()
-    if enka is None and agd is None:
-        print('ERROR: 両方のデータソースを取得できませんでした。古いデータを保持します。')
+    hakush, yatta = from_community(HAKUSH, 'hakush'), from_community(YATTA, 'yatta')
+    if enka is None and agd is None and hakush is None and yatta is None:
+        print('ERROR: すべてのデータソースを取得できませんでした。古いデータを保持します。')
         sys.exit(1)
 
     merged = {i: dict(v) for i, v in prev.items()}  # 古いデータを保持
-    for src in (agd, enka):  # 後に入れたEnkaが優先
+    for src in (yatta, hakush, agd, enka):  # 後に入れたものが優先（Enkaが最優先）
         for i, v in (src or {}).items():
             merged[i] = merge_entry(merged.get(i), v)
 
@@ -169,6 +222,8 @@ def main():
            'updatedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
            'sources': {'enka': {'ok': enka is not None, 'count': len(enka or {})},
                        'agd': {'ok': agd is not None, 'count': len(agd or {})},
+                       'hakush': {'ok': hakush is not None, 'count': len(hakush or {})},
+                       'yatta': {'ok': yatta is not None, 'count': len(yatta or {})},
                        'manual': {'count': len(manual)}},
            'added': added, 'characters': merged}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
