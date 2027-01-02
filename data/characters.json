@@ -1,6 +1,6 @@
 {
- "version": "0736d564a8b0",
- "updatedAt": "2027-01-01T04:09:59+00:00",
+ "version": "4e503e8d5c4c",
+ "updatedAt": "2027-01-02T12:54:48+00:00",
  "sources": {
   "enka": {
    "ok": true,
@@ -10,11 +10,28 @@
    "ok": true,
    "count": 119
   },
+  "hakush": {
+   "ok": false,
+   "count": 0
+  },
+  "yatta": {
+   "ok": true,
+   "count": 126
+  },
   "manual": {
    "count": 1
   }
  },
- "added": [],
+ "added": [
+  "10000136",
+  "10000137",
+  "10000140",
+  "10000143",
+  "10000147",
+  "10000148",
+  "10000149",
+  "10000150"
+ ],
  "characters": {
   "10000002": {
    "SideIconName": "UI_AvatarIcon_Side_Ayaka",
@@ -945,21 +962,21 @@
   },
   "10000117": {
    "SideIconName": "UI_AvatarIcon_Side_MannequinBoy",
-   "name": "MannequinBoy",
-   "nameFallback": true,
+   "name": "ドール（男）",
    "source": "agd",
    "QualityType": "QUALITY_ORANGE_SP",
    "WeaponType": "WEAPON_SWORD_ONE_HAND",
-   "iconVerified": true
+   "iconVerified": true,
+   "nameFallback": true
   },
   "10000118": {
    "SideIconName": "UI_AvatarIcon_Side_MannequinGirl",
-   "name": "MannequinGirl",
-   "nameFallback": true,
+   "name": "ドール（女）",
    "source": "agd",
    "QualityType": "QUALITY_ORANGE_SP",
    "WeaponType": "WEAPON_SWORD_ONE_HAND",
-   "iconVerified": true
+   "iconVerified": true,
+   "nameFallback": true
   },
   "10000119": {
    "SideIconName": "UI_AvatarIcon_Side_Lauma",
@@ -1017,90 +1034,156 @@
   },
   "10000125": {
    "SideIconName": "UI_AvatarIcon_Side_Columbina",
-   "name": "Columbina",
-   "nameFallback": true,
+   "name": "コロンビーナ",
    "source": "agd",
    "Element": "Water",
    "QualityType": "QUALITY_ORANGE",
    "WeaponType": "WEAPON_CATALYST",
-   "iconVerified": true
+   "iconVerified": true,
+   "nameFallback": true
   },
   "10000126": {
    "SideIconName": "UI_AvatarIcon_Side_Zibai",
-   "name": "Zibai",
-   "nameFallback": true,
+   "name": "兹白",
    "source": "agd",
    "Element": "Rock",
    "QualityType": "QUALITY_ORANGE",
    "WeaponType": "WEAPON_SWORD_ONE_HAND",
-   "iconVerified": true
+   "iconVerified": true,
+   "nameFallback": true
   },
   "10000127": {
    "SideIconName": "UI_AvatarIcon_Side_Illuga",
-   "name": "Illuga",
-   "nameFallback": true,
+   "name": "イルーガ",
    "source": "agd",
    "Element": "Rock",
    "QualityType": "QUALITY_PURPLE",
    "WeaponType": "WEAPON_POLE",
-   "iconVerified": true
+   "iconVerified": true,
+   "nameFallback": true
   },
   "10000128": {
    "SideIconName": "UI_AvatarIcon_Side_Varka",
-   "name": "Varka",
-   "nameFallback": true,
+   "name": "ファルカ",
    "source": "agd",
    "Element": "Wind",
    "QualityType": "QUALITY_ORANGE",
    "WeaponType": "WEAPON_CLAYMORE",
-   "iconVerified": true
+   "iconVerified": true,
+   "nameFallback": true
   },
   "10000129": {
    "SideIconName": "UI_AvatarIcon_Side_Lohen",
-   "name": "Lohen",
-   "nameFallback": true,
+   "name": "ローエン",
    "source": "agd",
    "Element": "Ice",
    "QualityType": "QUALITY_ORANGE",
    "WeaponType": "WEAPON_POLE",
-   "iconVerified": true
+   "iconVerified": true,
+   "nameFallback": true
   },
   "10000130": {
    "SideIconName": "UI_AvatarIcon_Side_Linnea",
-   "name": "Linnea",
-   "nameFallback": true,
+   "name": "リンネア",
    "source": "agd",
    "Element": "Rock",
    "QualityType": "QUALITY_ORANGE",
    "WeaponType": "WEAPON_BOW",
-   "iconVerified": true
+   "iconVerified": true,
+   "nameFallback": true
   },
   "10000131": {
    "SideIconName": "UI_AvatarIcon_Side_Nicole",
-   "name": "Nicole",
-   "nameFallback": true,
+   "name": "ニコ",
    "source": "agd",
    "Element": "Fire",
    "QualityType": "QUALITY_ORANGE",
    "WeaponType": "WEAPON_CATALYST",
-   "iconVerified": true
+   "iconVerified": true,
+   "nameFallback": true
   },
   "10000132": {
    "SideIconName": "UI_AvatarIcon_Side_Prune",
-   "name": "Prune",
-   "nameFallback": true,
+   "name": "プルーネ",
    "source": "agd",
    "Element": "Wind",
    "QualityType": "QUALITY_PURPLE",
    "WeaponType": "WEAPON_CATALYST",
-   "iconVerified": true
+   "iconVerified": true,
+   "nameFallback": true
   },
   "10000133": {
-   "source": "manual",
+   "source": "yatta",
    "name": "サンドローネ",
-   "SideIconName": "UI_AvatarIcon_Side_Sandrone",
+   "SideIconName": "UI_AvatarIcon_Side_MarionetteNew",
+   "Element": "Ice",
+   "QualityType": "QUALITY_ORANGE",
    "verified": false,
-   "iconMissing": true
+   "iconVerified": true
+  },
+  "10000136": {
+   "SideIconName": "UI_AvatarIcon_Side_Mitya",
+   "source": "yatta",
+   "name": "ミティヤ",
+   "Element": "Electric",
+   "QualityType": "QUALITY_ORANGE",
+   "iconVerified": true
+  },
+  "10000137": {
+   "SideIconName": "UI_AvatarIcon_Side_Valeriy",
+   "source": "yatta",
+   "name": "バレリー",
+   "Element": "Electric",
+   "QualityType": "QUALITY_PURPLE",
+   "iconVerified": true
+  },
+  "10000140": {
+   "SideIconName": "UI_AvatarIcon_Side_Vodyanitsa",
+   "source": "yatta",
+   "name": "ヴォジャニーツァ",
+   "Element": "Water",
+   "QualityType": "QUALITY_ORANGE",
+   "iconVerified": true
+  },
+  "10000143": {
+   "SideIconName": "UI_AvatarIcon_Side_Vesna",
+   "source": "yatta",
+   "name": "ヴェスナ",
+   "Element": "Wind",
+   "QualityType": "QUALITY_ORANGE",
+   "iconVerified": true
+  },
+  "10000147": {
+   "SideIconName": "UI_AvatarIcon_Side_Danica",
+   "source": "yatta",
+   "name": "ダニカ",
+   "Element": "Electric",
+   "QualityType": "QUALITY_ORANGE",
+   "iconVerified": true
+  },
+  "10000148": {
+   "SideIconName": "UI_AvatarIcon_Side_Alyosha",
+   "source": "yatta",
+   "name": "アリョーシャ",
+   "Element": "Electric",
+   "QualityType": "QUALITY_PURPLE",
+   "iconVerified": true
+  },
+  "10000149": {
+   "SideIconName": "UI_AvatarIcon_Side_Anastasya",
+   "source": "yatta",
+   "name": "アナスターシャ",
+   "Element": "Ice",
+   "QualityType": "QUALITY_ORANGE",
+   "iconVerified": true
+  },
+  "10000150": {
+   "SideIconName": "UI_AvatarIcon_Side_Odette",
+   "source": "yatta",
+   "name": "オデット",
+   "Element": "Ice",
+   "QualityType": "QUALITY_ORANGE",
+   "iconVerified": true
   },
   "10000901": {
    "SideIconName": "UI_AvatarIcon_Side_Mavuika",
