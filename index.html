@@ -158,7 +158,7 @@ async function go(){const u=$('#uidIn').value.trim();if(!/^\d{9}$/.test(u)){st(t
  st(AV.length?(p.nickname||u)+'  AR'+(p.level||''):t('uidno'),!AV.length);renderAv();renderEq()}
  function ic(i,n){const a=['https://enka.network/ui/'+n.replace('_Side','')+'.png','https://api.hakush.in/gi/UI/'+n+'.webp','https://api.hakush.in/gi/UI/'+n.replace('_Side','')+'.webp'],s=+i.dataset.s||0;i.dataset.s=s+1;if(s<a.length)i.src=a[s];else i.replaceWith(document.createTextNode('?'))}
 function renderAv(){$('#avs').innerHTML=AV.map((a,i)=>{const c=CH&&CH[a.avatarId],lv=a.propMap&&a.propMap['4001']?a.propMap['4001'].val:'';
- return`<button class="av${i===ai?' on':''}" data-a="${i}">${c&&c.SideIconName&&!c.iconMissing?`<img src="https://enka.network/ui/${c.SideIconName}.png" alt="" onerror="ic(this,'${c.SideIconName}')">`:'未登録'}<span>Lv.${lv}</span></button>`}).join('')}
+ return`<button class="av${i===ai?' on':''}" data-a="${i}">${c&&c.SideIconName?`<img src="https://enka.network/ui/${c.SideIconName}.png" alt="" onerror="ic(this,'${c.SideIconName}')">`:'未登録'}<span>Lv.${lv}</span></button>`}).join('')}
 function eqs(){const a=AV[ai];return a?(a.equipList||[]).filter(e=>e.flat&&e.flat.itemType==='ITEM_RELIQUARY'&&EQ.includes(e.flat.equipType)).sort((x,y)=>EQ.indexOf(x.flat.equipType)-EQ.indexOf(y.flat.equipType)):[]}
 function sc(e){const f=e.flat;let s=0;(f.reliquarySubstats||[]).forEach(x=>{const i=PM[x.appendPropId];if(i&&cnt(i))s+=x.statValue*S[i].f});
  if(f.equipType==='EQUIP_DRESS'){const m=PM[f.reliquaryMainstat&&f.reliquaryMainstat.mainPropId];if(m==='cr')s+=12.4;if(m==='cd')s+=12}return Math.round(s*10)/10}
