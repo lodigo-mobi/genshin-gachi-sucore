@@ -145,7 +145,7 @@ function renderHis(){const h=hist.slice().sort((a,b)=>b.s-a.s);$('#his').innerHT
 // ★UID取得先。CORSで失敗する場合は自分のプロキシURL（例: 'https://xxxx.workers.dev/?uid={uid}'
 const API='https://mhyou-nokouji.nijni-todkeba-llna.workers.dev/{uid}';
 const PM={FIGHT_PROP_CRITICAL:'cr',FIGHT_PROP_CRITICAL_HURT:'cd',FIGHT_PROP_ATTACK_PERCENT:'atkp',FIGHT_PROP_ELEMENT_MASTERY:'em',FIGHT_PROP_CHARGE_EFFICIENCY:'er',FIGHT_PROP_HP_PERCENT:'hpp',FIGHT_PROP_DEFENSE_PERCENT:'defp',FIGHT_PROP_ATTACK:'atk',FIGHT_PROP_HP:'hp',FIGHT_PROP_DEFENSE:'def'},EQ=['EQUIP_BRACER','EQUIP_NECKLACE','EQUIP_SHOES','EQUIP_RING','EQUIP_DRESS'];
-let CH=null,AV=[],ai=0,UC={};
+let CH=null,LOC=null,AV=[],ai=0,UC={};
 const st=(m,bad)=>{const e=$('#uidSt');e.textContent=m;e.className=bad?'bad':'dim'};
 async function go(){const u=$('#uidIn').value.trim();if(!/^\d{9}$/.test(u)){st(t('uidbad'),1);return}
  st(t('load'));let d;
