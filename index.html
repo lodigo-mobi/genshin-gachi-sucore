@@ -163,6 +163,7 @@ function renderAv(){$('#avs').innerHTML=AV.map((a,i)=>{const c=CH&&CH[a.avatarId
 function eqs(){const a=AV[ai];return a?(a.equipList||[]).filter(e=>e.flat&&e.flat.itemType==='ITEM_RELIQUARY'&&EQ.includes(e.flat.equipType)).sort((x,y)=>EQ.indexOf(x.flat.equipType)-EQ.indexOf(y.flat.equipType)):[]}
 function sc(e){const f=e.flat;let s=0;(f.reliquarySubstats||[]).forEach(x=>{const i=PM[x.appendPropId];if(i&&cnt(i))s+=x.statValue*S[i].f});
  if(f.equipType==='EQUIP_DRESS'){const m=PM[f.reliquaryMainstat&&f.reliquaryMainstat.mainPropId];if(m==='cr')s+=12.4;if(m==='cd')s+=12}return Math.round(s*10)/10}
+ function pn(f){const L=LOC&&LOC[{ja:'ja',en:'en',zh:'zh-cn',ko:'ko'}[lang]];if(!L)return '';return [L[f.nameTextMapHash],L[f.setNameTextMapHash]].filter(Boolean).join(' / ')}
 function renderEq(){const l=eqs(),o=$('#eq');if(!l.length){o.innerHTML='';return}let tot=0;
  o.innerHTML=l.map(e=>{const f=e.flat,s=sc(e),r=rank(s),k=EQ.indexOf(f.equipType);tot+=s;
   return`<div class="hi"><span>${ICO[k]} ${T.slots[li()][k]} ★${f.rankLevel} +${(e.reliquary&&e.reliquary.level||1)-1}</span><b style="font:13px Cinzel,serif;color:var(--gl)">${s.toFixed(1)}</b><i class="badge r-${r}">${r}</i><small>${(f.reliquarySubstats||[]).map(x=>PM[x.appendPropId]?nm(PM[x.appendPropId])+' '+x.statValue:'').join(' / ')}</small><button data-e="${AV[ai].equipList.indexOf(e)}">${t('tocalc')}</button></div>`}).join('')+
