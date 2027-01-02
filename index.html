@@ -156,7 +156,7 @@ async function go(){const u=$('#uidIn').value.trim();if(!/^\d{9}$/.test(u)){st(t
  if(!Object.keys(CH).length)try{CH=await(await fetch('https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/characters.json')).json()}catch(e){CH={}}}
  AV=(d.avatarInfoList||[]).map(a=>Object.assign({},a,{avatarId:a.avatarId||a.avatarID}));ai=0;const p=d.playerInfo||{};
  st(AV.length?(p.nickname||u)+'  AR'+(p.level||''):t('uidno'),!AV.length);renderAv();renderEq()}
- function ic(i,n){const s=+i.dataset.s||0;i.dataset.s=s+1;if(s<1)i.src='https://enka.network/ui/'+n.replace('_Side','')+'.png';else i.replaceWith(document.createTextNode('?'))}
+ function ic(i,n){const a=['https://enka.network/ui/'+n.replace('_Side','')+'.png','https://api.hakush.in/gi/UI/'+n+'.webp','https://api.hakush.in/gi/UI/'+n.replace('_Side','')+'.webp'],s=+i.dataset.s||0;i.dataset.s=s+1;if(s<a.length)i.src=a[s];else i.replaceWith(document.createTextNode('?'))}
 function renderAv(){$('#avs').innerHTML=AV.map((a,i)=>{const c=CH&&CH[a.avatarId],lv=a.propMap&&a.propMap['4001']?a.propMap['4001'].val:'';
  return`<button class="av${i===ai?' on':''}" data-a="${i}">${c&&c.SideIconName&&!c.iconMissing?`<img src="https://enka.network/ui/${c.SideIconName}.png" alt="" onerror="ic(this,'${c.SideIconName}')">`:'未登録'}<span>Lv.${lv}</span></button>`}).join('')}
 function eqs(){const a=AV[ai];return a?(a.equipList||[]).filter(e=>e.flat&&e.flat.itemType==='ITEM_RELIQUARY'&&EQ.includes(e.flat.equipType)).sort((x,y)=>EQ.indexOf(x.flat.equipType)-EQ.indexOf(y.flat.equipType)):[]}
